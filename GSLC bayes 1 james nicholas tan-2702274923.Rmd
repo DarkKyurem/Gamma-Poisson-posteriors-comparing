@@ -1,0 +1,47 @@
+---
+title: "gslc bayes 1"
+author: "james nicholas tan"
+date: "2024-10-15"
+output: html_document
+---
+
+Example Data:
+
+Version A:
+Clicks: 100
+Exposures: 1,000
+
+Version B:
+Clicks: 120
+Exposures: 1,200
+
+
+```{r}
+a_prior <- 1
+b_prior <- 1
+
+clicks_A <- 100
+exposures_A <- 1000
+clicks_B <- 120
+exposures_B <- 1200
+
+a_post_A <- a_prior + clicks_A
+b_post_A <- b_prior + exposures_A
+
+a_post_B <- a_prior + clicks_B
+b_post_B <- b_prior + exposures_B
+
+n_samples <- 20000
+lambda_A_samples <- rgamma(n_samples, shape = a_post_A, rate = b_post_A)
+lambda_B_samples <- rgamma(n_samples, shape = a_post_B, rate = b_post_B)
+
+prob_B_better_A <- mean(lambda_B_samples > lambda_A_samples)
+
+click_rate_increase <- (lambda_B_samples - lambda_A_samples) / lambda_A_samples
+
+prob_increase_10 <- mean(click_rate_increase > 0.1)
+
+cat("The probability that B is better than A:", prob_B_better_A, "\n")
+cat("Probability that B's click rate is more than 10% higher:", prob_increase_10)
+
+```
